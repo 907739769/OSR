@@ -1,0 +1,41 @@
+# Dependabot 配置：依赖自动更新 PR，维护模式项目的标配
+# 官方文档：https://docs.github.com/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file
+version: 2
+updates:
+  # Maven：根 pom 覆盖全部子模块。minor/patch 合并成每周一批便于审阅；major 单独提
+  - package-ecosystem: "maven"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 10
+    labels:
+      - "dependencies"
+    commit-message:
+      prefix: "chore(deps)"
+    groups:
+      minor-and-patch:
+        update-types:
+          - "minor"
+          - "patch"
+
+  # GitHub Actions：actions/checkout 等版本 pin 保持新鲜
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    labels:
+      - "dependencies"
+    commit-message:
+      prefix: "chore(ci)"
+
+  # Docker 基础镜像：注意本仓库的 Dockerfile 命名为 Dockerfile.backend / Dockerfile.frontend，
+  # Dependabot 默认只认名为 Dockerfile 的文件。若此项迟迟不出 PR，可给 Dockerfile 建软链
+  # 或直接删掉本节——不影响上面两项
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    labels:
+      - "dependencies"
+    commit-message:
+      prefix: "chore(docker)"
