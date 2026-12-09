@@ -18,6 +18,13 @@ updates:
           - "minor"
           - "patch"
 
+    ignore:
+      # mybatis-plus 3.5.19 移除/改名了 extension.ddl.SimpleDdl（osr-common 的 MysqlDdl.java 依赖），
+      # 暂 hold 在 3.5.16/3.5.7；等 API 迁移专项完成后再解除忽略
+      - dependency-name: "com.baomidou:mybatis-plus-spring-boot4-starter"
+      - dependency-name: "com.baomidou:mybatis-plus-jsqlparser"
+      - dependency-name: "com.baomidou:mybatis-plus-generator"
+
   # GitHub Actions：actions/checkout 等版本 pin 保持新鲜
   - package-ecosystem: "github-actions"
     directory: "/"
