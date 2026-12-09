@@ -61,7 +61,7 @@
         <dependency>
             <groupId>com.baomidou</groupId>
             <artifactId>mybatis-plus-generator</artifactId>
-            <version>3.5.19</version>
+            3.5.7</version>
             <scope>provided</scope>
         </dependency>
 
