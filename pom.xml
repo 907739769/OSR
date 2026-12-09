@@ -23,7 +23,7 @@
         <commons.io.version>2.21.0</commons.io.version>
         <telegrambots.version>6.9.7.1</telegrambots.version>
         <eclipse-collections.version>13.0.0</eclipse-collections.version>
-        <pebble.version>3.2.2</pebble.version>
+        <pebble.version>4.2.0</pebble.version>
         <jjwt.version>0.12.6</jjwt.version>
         <okhttp.version>4.12.0</okhttp.version>
         <mcp.version>2.0.1</mcp.version>
