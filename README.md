@@ -168,6 +168,12 @@ docker compose up -d
 - [X] 配置备份与恢复
 - [X] 移动端适配（H5/PWA）
 
+## 📌 项目状态
+
+**维护模式**：核心链路（订阅 → 下载 → 传网盘 → STRM → 刮削入库）已长期稳定运行，短期内不规划新功能。Issue 与 PR 会按精力审阅回复，**安全修复与合理的小改动优先**；依赖更新由 Dependabot 每周自动跟踪。
+
+镜像通道：`latest` 与 `v3.4.x` 版本标签来自正式发布（tag 触发构建）；`beta` 为 master 滚动通道，包含尚未发版的修复，尝鲜使用。反馈问题时请附上你使用的镜像标签。
+
 ## 详细教程
 
 安装配置请查看[wiki](https://github.com/907739769/OSR/wiki)，从零开始的完整教程见[博客：OSR 上手指南](https://blog.jackding.cn/archives/osr-shang-shou-zhi-nan-yong-yi-tao-xi-tong-ba-pt-xia-zai-wang-pan-tong-bu-strm-sheng-cheng-he-gua-xue-chong-ming-ming-chuan-qi-lai)
