@@ -59,7 +59,7 @@ jobs:
           echo "模块清单一致：$KNOWN"
 
       - name: Detect changes
-        uses: dorny/paths-filter@v3
+        uses: dorny/paths-filter@v4
         id: filter
         with:
           filters: |
