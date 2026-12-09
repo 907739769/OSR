@@ -1,0 +1,31 @@
+name: CI Tests
+
+# PR 测试门禁：docker-publish.yml 的镜像构建用 -DskipTests（只编译不跑测试），
+# 本 workflow 补上这一环——对 PR 运行完整测试套件，合并前 catching 回归。
+# 也可在 Actions 页面手动触发（workflow_dispatch）对任意分支跑一遍。
+on:
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+
+# 同一 PR 的新推送自动取消旧运行，节省 runner
+concurrency:
+  group: ci-test-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '25'
+          cache: 'maven'
+
+      - name: Run tests
+        run: mvn -B test
