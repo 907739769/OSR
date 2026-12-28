@@ -25,6 +25,21 @@ updates:
       - dependency-name: "com.baomidou:mybatis-plus-jsqlparser"
       - dependency-name: "com.baomidou:mybatis-plus-generator"
 
+      # spring-boot 4.2.x hold：4.2 移除 MatchingStrategy.ant_path_matcher，而
+      # osr-admin/application.yml 第 89 行显式配置该值 → 新镜像启动即
+      # APPLICATION FAILED TO START（2026-12-09 crash-loop 事故，PR #25 回退至 4.0.6）。
+      # 单测/编译/镜像构建全绿也拦不住这类运行时失败，4.1.x 同属未验证跨 minor，
+      # 故忽略所有 minor 升级、保留 4.0.x patch；等迁移专项完成（application.yml
+      # 处理掉 ant_path_matcher 配置）并在 beta 实测启动后再解除
+      - dependency-name: "org.springframework.boot:spring-boot-dependencies"
+        update-types:
+          - "version-update:semver-minor"
+          - "version-update:semver-major"
+      - dependency-name: "org.springframework.boot:spring-boot-maven-plugin"
+        update-types:
+          - "version-update:semver-minor"
+          - "version-update:semver-major"
+
   # GitHub Actions：actions/checkout 等版本 pin 保持新鲜
   - package-ecosystem: "github-actions"
     directory: "/"
